@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Racketeer - Support</title>
+    <style>
+        :root {
+            --court-green: #2d5016;
+            --court-green-light: #4a7c2a;
+            --clay-court: #c65d3b;
+            --clay-court-light: #d47a5c;
+            --championship-white: #f8f7f2;
+            --cream-white: #fffef7;
+            --ball-yellow: #d4ff00;
+            --background-dark: #0a0f06;
+            --text-secondary: rgba(248, 247, 242, 0.7);
+            --text-tertiary: rgba(248, 247, 242, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(180deg, var(--court-green) 0%, var(--background-dark) 100%);
+            min-height: 100vh;
+            color: var(--championship-white);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .app-name {
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            font-size: 16px;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+        }
+
+        /* Section */
+        .section {
+            background: rgba(45, 80, 22, 0.2);
+            border: 1px solid rgba(248, 247, 242, 0.1);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--ball-yellow);
+            margin-bottom: 20px;
+        }
+
+        .section h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid rgba(248, 247, 242, 0.1);
+            padding: 20px 0;
+        }
+
+        .faq-item:first-child {
+            padding-top: 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .faq-question {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--championship-white);
+        }
+
+        .faq-answer {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Contact */
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--ball-yellow);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        .contact-link:hover {
+            opacity: 0.8;
+        }
+
+        /* Button */
+        .button {
+            display: inline-block;
+            background: var(--clay-court);
+            color: var(--championship-white);
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .button:hover {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+
+        /* Features List */
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(248, 247, 242, 0.1);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list .icon {
+            color: var(--court-green-light);
+            font-size: 18px;
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding-top: 40px;
+            color: var(--text-tertiary);
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: var(--text-tertiary);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: var(--championship-white);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .app-name {
+                font-size: 28px;
+            }
+
+            .section {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">🎾</div>
+            <h1 class="app-name">RACKETEER</h1>
+            <p class="tagline">Tennis Stroke Tracker for Apple Watch</p>
+        </header>
+
+        <!-- About -->
+        <section class="section">
+            <div class="section-title">About</div>
+            <h2>Track Every Swing</h2>
+            <p>Racketeer uses advanced motion detection and machine learning on your Apple Watch to automatically track tennis strokes, measure swing speed, and classify stroke types in real-time.</p>
+            <p>No phone needed on the court. Just your watch and your racket.</p>
+        </section>
+
+        <!-- Features -->
+        <section class="section">
+            <div class="section-title">Features</div>
+            <ul class="features-list">
+                <li>
+                    <span class="icon">◉</span>
+                    <span>Real-time stroke detection with haptic feedback</span>
+                </li>
+                <li>
+                    <span class="icon">◉</span>
+                    <span>Automatic classification: forehand, backhand, serve</span>
+                </li>
+                <li>
+                    <span class="icon">◉</span>
+                    <span>Topspin, flat, and slice recognition</span>
+                </li>
+                <li>
+                    <span class="icon">◉</span>
+                    <span>Instant swing speed measurement in km/h</span>
+                </li>
+                <li>
+                    <span class="icon">◉</span>
+                    <span>Session analytics synced to iPhone</span>
+                </li>
+                <li>
+                    <span class="icon">◉</span>
+                    <span>Heart rate and workout tracking via HealthKit</span>
+                </li>
+                <li>
+                    <span class="icon">◉</span>
+                    <span>Racket and string setup management</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section">
+            <div class="section-title">FAQ</div>
+
+            <div class="faq-item">
+                <div class="faq-question">Which Apple Watch models are supported?</div>
+                <div class="faq-answer">Racketeer requires Apple Watch Series 4 or later running watchOS 10 or higher.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Do I need my iPhone on the court?</div>
+                <div class="faq-answer">No. The Apple Watch handles all tracking independently. Your sessions sync to iPhone when in range.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">How accurate is the stroke detection?</div>
+                <div class="faq-answer">Our machine learning model is trained on real tennis data and achieves high accuracy for standard strokes. You can adjust detection sensitivity in Settings.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Does it work for other racket sports?</div>
+                <div class="faq-answer">Racketeer is optimized specifically for tennis. Padel and squash may work with varying accuracy.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">How does it affect battery life?</div>
+                <div class="faq-answer">A typical 1-2 hour session uses approximately 15-20% battery. The app uses efficient background processing during workouts.</div>
+            </div>
+        </section>
+
+        <!-- Requirements -->
+        <section class="section">
+            <div class="section-title">Requirements</div>
+            <p><strong>Apple Watch:</strong> Series 4 or later, watchOS 10+</p>
+            <p><strong>iPhone:</strong> iOS 17+ (for companion app)</p>
+            <p><strong>Permissions:</strong> Motion & Fitness, HealthKit</p>
+        </section>
+
+        <!-- Contact -->
+        <section class="section">
+            <div class="section-title">Support</div>
+            <h2>Need Help?</h2>
+            <p>We're here to help you get the most out of Racketeer. For questions, feedback, or bug reports feel free to drop DM!</p>
+            <p style="margin-top: 20px;">
+                <a href="https://x.com/xinruijr" class="contact-link">
+                    @xinruijr on X (Twitter)
+                </a>
+            </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Racketeer. All rights reserved.</p>
+            <p style="margin-top: 8px;">
+                <a href="privacy.html">Privacy Policy</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
